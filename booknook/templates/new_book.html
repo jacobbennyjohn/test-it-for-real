@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Add a book{% endblock %}
+{% block content %}
+<h1>Add a book</h1>
+<form class="stacked" method="post" action="/books">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="title">Title</label>
+  <input id="title" name="title" required maxlength="200" value="{{ values.title }}">
+  <label for="author">Author</label>
+  <input id="author" name="author" required maxlength="200" value="{{ values.author }}">
+  <label for="description">Description (optional)</label>
+  <textarea id="description" name="description" rows="4" maxlength="2000">{{ values.description }}</textarea>
+  <button type="submit">Add book</button>
+</form>
+{% endblock %}

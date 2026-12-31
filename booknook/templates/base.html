@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Books{% endblock %} · Book Nook</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body{% if "moved-button" in bugs %} class="bug-moved-button"{% endif %}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="/">Book Nook</a>
+    <nav aria-label="Main">
+      <a href="/">Books</a>
+      {% if user %}
+        <a href="/my-books">My books</a>
+        {% if user.is_librarian %}<a href="/books/new">Add a book</a>{% endif %}
+        <span class="who">Signed in as {{ user.display_name }}</span>
+        <form method="post" action="/sign-out">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="secondary">Sign out</button>
+        </form>
+      {% else %}
+        <a href="/sign-in">Sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main id="main">
+    {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>A demo app for testing practice. <a href="/privacy">Privacy</a></p>
+  </footer>
+</body>
+</html>

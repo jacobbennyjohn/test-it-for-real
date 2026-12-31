@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<article>
+  <h1>{{ book.title }}</h1>
+  <p class="author">by {{ book.author }}</p>
+  {% if book.description %}<p class="description">{{ book.description }}</p>{% endif %}
+  {% include "status.html" %}
+  {% if not user %}
+    {% if book.available %}<p><a href="/sign-in">Sign in</a> to borrow this book.</p>{% endif %}
+  {% elif book.borrowed_by_me %}
+    <form method="post" action="/books/{{ book.id }}/return">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">Return</button>
+    </form>
+  {% elif book.available %}
+    <form method="post" action="/books/{{ book.id }}/borrow">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="borrow">Borrow</button>
+    </form>
+  {% endif %}
+</article>
+<p><a href="/">Back to all books</a></p>
+{% endblock %}

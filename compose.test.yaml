@@ -1,0 +1,5 @@
+# Adds the test-only endpoint POST /test/reset. Never use this for anything but testing.
+services:
+  web:
+    environment:
+      BOOKNOOK_TEST_MODE: "1"

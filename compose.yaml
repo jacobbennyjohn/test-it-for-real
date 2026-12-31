@@ -1,0 +1,43 @@
+name: booknook
+
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_USER: booknook
+      # A demo password, safe to publish. The database listens on your own machine only.
+      POSTGRES_PASSWORD: demo-only-not-a-secret
+      POSTGRES_DB: booknook
+    ports:
+      # Not 5432, so it does not clash with a PostgreSQL you may already run.
+      - "127.0.0.1:${BOOKNOOK_DB_PORT:-54329}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "booknook"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  web:
+    build: .
+    environment:
+      BOOKNOOK_DATABASE_URL: postgresql://booknook:demo-only-not-a-secret@db:5432/booknook
+      BOOKNOOK_BUGS: ${BOOKNOOK_BUGS:-}
+      # Off here on purpose. compose.test.yaml turns it on.
+      BOOKNOOK_TEST_MODE: "0"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/sign-in', timeout=3)"]
+      start_interval: 1s
+      start_period: 30s
+      interval: 30s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  db-data:

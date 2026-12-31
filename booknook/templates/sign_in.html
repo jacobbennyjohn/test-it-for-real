@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<h1>Sign in</h1>
+<form class="stacked" method="post" action="/sign-in">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" autocomplete="username" autocapitalize="none" required maxlength="100" value="{{ username }}">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+  <button type="submit">Sign in</button>
+</form>
+<p class="hint">This is a demo. The sign-ins, with their fake passwords, are in the README.</p>
+{% endblock %}

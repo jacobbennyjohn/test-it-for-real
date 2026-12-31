@@ -1,0 +1,11 @@
+<p class="status">
+  {% if book.borrowed_by_me %}
+    <span class="badge mine">Borrowed by you</span>
+    <span>Due <time datetime="{{ book.due_on }}">{{ book.due_on.day }} {{ book.due_on.strftime("%B %Y") }}</time></span>
+    {% if book.overdue %}<strong class="badge overdue">Overdue</strong>{% endif %}
+  {% elif book.available %}
+    <span class="badge available">Available</span>
+  {% else %}
+    <span class="badge out">On loan</span>
+  {% endif %}
+</p>

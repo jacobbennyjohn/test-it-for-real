@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Books</h1>
+<form class="search" role="search" method="get" action="/">
+  <div>
+    <label for="q">Search by title or author</label>
+    <input id="q" name="q" type="search" value="{{ q }}">
+  </div>
+  <label class="check"><input type="checkbox" name="available" value="true"{% if available %} checked{% endif %}> Available now</label>
+  <button type="submit">Search</button>
+</form>
+{% if books %}
+<ul class="books" aria-label="Books">
+  {% for book in books %}
+  <li>
+    <h2><a href="/books/{{ book.id }}">{{ book.title }}</a></h2>
+    <p class="author">{{ book.author }}</p>
+    {% include "status.html" %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No books match your search.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My books{% endblock %}
+{% block content %}
+<h1>My books</h1>
+{% if books %}
+<p>You have {{ books|length }} of {{ limit }} books.</p>
+<ul class="books" aria-label="My books">
+  {% for book in books %}
+  <li>
+    <h2><a href="/books/{{ book.id }}">{{ book.title }}</a></h2>
+    <p class="author">{{ book.author }}</p>
+    {% include "status.html" %}
+    <form method="post" action="/books/{{ book.id }}/return">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" aria-label="Return {{ book.title }}">Return</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>You have not borrowed any books. <a href="/?available=true">See what is available.</a></p>
+{% endif %}
+{% endblock %}

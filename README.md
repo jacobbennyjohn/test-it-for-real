@@ -11,12 +11,26 @@ It is for your own computer only. Its passwords are fakes, printed below.
 - [Docker](https://docs.docker.com/get-docker/) with Compose (Docker Desktop is fine)
 - [Node.js](https://nodejs.org/) 22 or later, for the browser test
 - Python 3.12 or later, for the Python tests and for running the app outside Docker
+- [Git](https://git-scm.com/downloads), to clone this repository
+
+**Mac:** check `python3 --version` first. The `python3` that comes with Apple's developer
+tools is 3.9, which is too old. Install a newer one from
+[python.org](https://www.python.org/downloads/) and open a new terminal.
+
+**Linux:** two things a fresh Ubuntu or Debian does not have:
+
+```sh
+sudo apt install python3-venv
+sudo usermod -aG docker $USER    # use Docker without sudo; then log out and back in
+```
 
 **Windows:** use Docker Desktop, and type the commands in PowerShell or in WSL.
 
 ## Start
 
 ```sh
+git clone https://github.com/jacobbennyjohn/test-it-for-real.git
+cd test-it-for-real
 docker compose up -d --build --wait
 ```
 
@@ -40,6 +54,9 @@ pytest
 ruff check .
 ```
 
+With Colima instead of Docker Desktop, `pytest` stops with "error while creating mount
+source path". Run `export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock` first.
+
 Browser smoke test, with the site started:
 
 ```sh
@@ -47,6 +64,7 @@ cd e2e
 npm ci
 npx playwright install chromium  # on Linux or WSL add --with-deps
 npm test
+cd ..
 ```
 
 ## Test mode

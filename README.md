@@ -17,10 +17,11 @@ It is for your own computer only. Its passwords are fakes, printed below.
 tools is 3.9, which is too old. Install a newer one from
 [python.org](https://www.python.org/downloads/) and open a new terminal.
 
-**Linux:** two things a fresh Ubuntu or Debian does not have:
+**Linux:** what a fresh Ubuntu or Debian can lack, even with the tools above installed
+(`libatomic1` is for Node.js):
 
 ```sh
-sudo apt install python3-venv
+sudo apt install python3-venv libatomic1
 sudo usermod -aG docker $USER    # use Docker without sudo; then log out and back in
 ```
 

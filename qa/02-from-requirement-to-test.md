@@ -40,13 +40,16 @@ Yours may differ. Every case starts from the seed data, with nobody signed in.
 | --- | --- | --- |
 | 1 | Search for `soup` | One book: *Soup for a Rainy Tuesday* |
 | 2 | Search for `FERNSBY` | Two books, both by Ottilie Fernsby |
-| 3 | Search for `moss` with **Available now** ticked | One book: *A Beginner's Guide to Moss* |
+| 3 | Search for `night bus`, then tick **Available now** and search again | First one book, *The Night Bus to Elsewhere*, marked **On loan**. Then "No books match your search." |
 | 4 | Search for `submarine` | "No books match your search.", and no list |
 | 5 | Search with the box empty | All eight books |
 
 Cases 1 and 4 are automated in [`e2e/tests/search.spec.ts`](../e2e/tests/search.spec.ts).
 The search rule itself has cheaper tests, in `tests/test_rules.py`. The browser tests add
 one thing those cannot see: that the search box and button on the page really use it.
+
+Case 3 uses a book that is on loan. With an available book, the test would pass even if the
+tick box did nothing.
 
 The requirement leaves one question open: should spaces before or after the word count? Book
 Nook ignores them. Asking is part of the job.

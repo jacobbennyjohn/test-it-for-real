@@ -58,7 +58,7 @@ ruff check .
 With Colima instead of Docker Desktop, `pytest` stops with "error while creating mount
 source path". Run `export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock` first.
 
-Browser smoke test, with the site started:
+Browser tests, with the site started:
 
 ```sh
 cd e2e
